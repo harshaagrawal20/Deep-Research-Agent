@@ -1,0 +1,30 @@
+import os
+from dotenv import load_dotenv
+from groq import Groq, AsyncGroq
+
+load_dotenv()
+
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+async_client = AsyncGroq(api_key=os.getenv("GROQ_API_KEY"))
+
+QUICK_MODEL = "llama-3.1-8b-instant"
+DEEP_MODEL = "llama-3.3-70b-versatile"
+FALLBACK_MODEL = os.getenv("FALLBACK_MODEL", QUICK_MODEL)
+
+QUICK_MAX_LATENCY_SECONDS = int(os.getenv("QUICK_MAX_LATENCY_SECONDS", "30"))
+DEEP_MAX_LATENCY_SECONDS = int(os.getenv("DEEP_MAX_LATENCY_SECONDS", "180"))
+QUICK_HARD_TIMEOUT_SECONDS = int(os.getenv("QUICK_HARD_TIMEOUT_SECONDS", "30"))
+DEEP_HARD_TIMEOUT_SECONDS = int(os.getenv("DEEP_HARD_TIMEOUT_SECONDS", "180"))
+
+QUICK_RETRIEVAL_BUDGET_SECONDS = int(os.getenv("QUICK_RETRIEVAL_BUDGET_SECONDS", "6"))
+DEEP_RETRIEVAL_BUDGET_SECONDS = int(os.getenv("DEEP_RETRIEVAL_BUDGET_SECONDS", "18"))
+
+LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "25"))
+LLM_RETRIES = int(os.getenv("LLM_RETRIES", "1"))
+
+CIRCUIT_BREAKER_FAILURE_THRESHOLD = int(os.getenv("CIRCUIT_BREAKER_FAILURE_THRESHOLD", "3"))
+CIRCUIT_BREAKER_COOLDOWN_SECONDS = int(os.getenv("CIRCUIT_BREAKER_COOLDOWN_SECONDS", "60"))
+
+DEFAULT_INPUT_COST_PER_1M = float(os.getenv("DEFAULT_INPUT_COST_PER_1M", "0.27"))
+DEFAULT_OUTPUT_COST_PER_1M = float(os.getenv("DEFAULT_OUTPUT_COST_PER_1M", "0.27"))
+RETRIEVAL_COST_PER_CALL_USD = float(os.getenv("RETRIEVAL_COST_PER_CALL_USD", "0.00001"))
